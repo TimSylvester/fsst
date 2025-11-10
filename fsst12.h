@@ -71,7 +71,7 @@ fsst_encoder_t*
 fsst_create(
    unsigned long n,         /* IN: number of strings in batch to sample from. */
    const unsigned long lenIn[],   /* IN: byte-lengths of the inputs */
-   const unsigned char *strIn[],  /* IN: string start pointers. */
+   const unsigned char *const strIn[],  /* IN: string start pointers. */
    int dummy
 );
 
@@ -114,7 +114,7 @@ fsst_compress(
    fsst_encoder_t *encoder,  /* IN: encoder obtained from fsst_create(). */
    unsigned long nstrings,  /* IN: number of strings in batch to compress. */
    const unsigned long lenIn[],   /* IN: byte-lengths of the inputs */
-   const unsigned char *strIn[],  /* IN: input string start pointers. */
+   const unsigned char *const strIn[],  /* IN: input string start pointers. */
    unsigned long outsize,   /* IN: byte-length of output buffer. */
    unsigned char *output,   /* OUT: memory buffer to put the compressed strings in (one after the other). */
    unsigned long lenOut[],   /* OUT: byte-lengths of the compressed strings. */
